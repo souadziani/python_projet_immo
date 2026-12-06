@@ -17,3 +17,20 @@ print(df["type_local"].value_counts())
 
 print(df[["valeur_fonciere", "surface_reelle_bati", "nombre_pieces_principales"]].describe())
 
+logements = df[df["type_local"].isin(["Maison", "Appartement"])]
+print(logements)
+print(len(logements))
+
+logement_clean = logements[logements["valeur_fonciere"] > 10000]
+print(logement_clean)
+
+print(logement_clean[["valeur_fonciere", "surface_reelle_bati", "nombre_pieces_principales"]].describe())
+
+logement_final = logement_clean[(logement_clean["surface_reelle_bati"] >= 9) & (logement_clean["nombre_pieces_principales"] >= 1)]
+print(len(logement_final))
+
+print(len(logement_clean) - len(logement_final))
+print(f"Rows removed: {len(logement_clean) - len(logement_final)}")
+
+print(logement_final[["valeur_fonciere", "surface_reelle_bati", "nombre_pieces_principales"]].describe())
+
