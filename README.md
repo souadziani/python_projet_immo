@@ -16,13 +16,23 @@ through a REST API.
 
 ### Project steps
 - [x] Python code structure (classes, virtual environment, dependency management)
-- [ ] Data collection, cleaning and analysis (Pandas)
+- [x] Data collection, cleaning and analysis (Pandas)
 - [ ] Exploratory data analysis and visualization
 - [ ] Modeling and evaluation (Scikit-Learn)
 - [ ] Deployment: FastAPI REST API and Docker containerization
 
 ### Tech stack
-Python 3.12 · Pandas · Git
+Python 3.12 · Pandas · NumPy · Git
+
+### Data
+This project uses the official French property sales database
+**DVF (Demandes de Valeurs Foncières)**, published by the French tax administration
+on data.gouv.fr. The data is not included in this repository.
+
+To run the project, download the 2025 sales for Haute-Savoie (department 74):
+https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/74.csv.gz
+
+and place the file in a `data/` folder at the root of the project.
 
 ### Installation
 ```bash
@@ -43,13 +53,23 @@ via une API REST.
 
 ### Étapes du projet
 - [x] Structuration du code Python (classes, environnement virtuel, gestion des dépendances)
-- [ ] Collecte, nettoyage et analyse des données (Pandas)
+- [x] Collecte, nettoyage et analyse des données (Pandas)
 - [ ] Analyse exploratoire et visualisation
 - [ ] Modélisation et évaluation (Scikit-Learn)
 - [ ] Mise en production : API FastAPI et conteneurisation Docker
 
 ### Stack technique
-Python 3.12 · Pandas · Git
+Python 3.12 · Pandas · NumPy · Git
+
+### Données
+Ce projet utilise la base officielle des ventes immobilières françaises
+**DVF (Demandes de Valeurs Foncières)**, publiée par l'administration fiscale
+sur data.gouv.fr. Les données ne sont pas incluses dans ce dépôt.
+
+Pour lancer le projet, téléchargez les ventes 2025 de Haute-Savoie (département 74) :
+https://files.data.gouv.fr/geo-dvf/latest/csv/2025/departements/74.csv.gz
+
+et placez le fichier dans un dossier `data/` à la racine du projet.
 
 ### Installation
 ```bash
