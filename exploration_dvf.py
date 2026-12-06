@@ -48,3 +48,18 @@ communes_fiables = prix_moyen[prix_moyen["count"] >= 30]
 print(communes_fiables)
 
 print(communes_fiables.sort_values("median", ascending=False).head(10).round(2))
+
+
+print(logement_final.isna().sum().sort_values(ascending=False))
+
+logement_model = logement_final[["valeur_fonciere", "surface_reelle_bati", "nombre_pieces_principales", "type_local", "nom_commune", "surface_terrain", "prix_m2"]]
+
+print(logement_model.shape)
+
+# surface_zero = logement_model["surface_terrain"]=0  
+logement_model["surface_terrain"] = logement_model["surface_terrain"].fillna(0)
+print(logement_model)
+
+print(logement_model.isna().sum().sort_values(ascending=False))
+
+print(logement_model["surface_terrain"].describe())
