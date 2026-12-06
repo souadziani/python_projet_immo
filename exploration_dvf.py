@@ -29,8 +29,22 @@ print(logement_clean[["valeur_fonciere", "surface_reelle_bati", "nombre_pieces_p
 logement_final = logement_clean[(logement_clean["surface_reelle_bati"] >= 9) & (logement_clean["nombre_pieces_principales"] >= 1)]
 print(len(logement_final))
 
-print(len(logement_clean) - len(logement_final))
+#print(len(logement_clean) - len(logement_final))
 print(f"Rows removed: {len(logement_clean) - len(logement_final)}")
 
 print(logement_final[["valeur_fonciere", "surface_reelle_bati", "nombre_pieces_principales"]].describe())
 
+logement_final["prix_m2"] = (logement_final["valeur_fonciere"] / logement_final["surface_reelle_bati"])
+print(logement_final)
+
+prix_moyen = logement_final.groupby("nom_commune")["prix_m2"].agg(["mean", "median", "count"])
+print(prix_moyen)
+
+print(prix_moyen.sort_values("mean", ascending=False).head(10).round(2))
+
+print(logement_final.groupby("type_local")["prix_m2"].mean().round(2))
+
+communes_fiables = prix_moyen[prix_moyen["count"] >= 30]
+print(communes_fiables)
+
+print(communes_fiables.sort_values("median", ascending=False).head(10).round(2))
