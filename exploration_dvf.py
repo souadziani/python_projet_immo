@@ -56,10 +56,31 @@ logement_model = logement_final[["valeur_fonciere", "surface_reelle_bati", "nomb
 
 print(logement_model.shape)
 
-# surface_zero = logement_model["surface_terrain"]=0  
 logement_model["surface_terrain"] = logement_model["surface_terrain"].fillna(0)
 print(logement_model)
 
 print(logement_model.isna().sum().sort_values(ascending=False))
 
 print(logement_model["surface_terrain"].describe())
+
+import sqlite3
+
+import pandas as pd
+
+# Open connection to SQL
+conn = sqlite3.connect("data/dvf.db")
+
+logement_model.to_sql('logements', conn, index=False, if_exists="replace")
+
+top10 = """
+        SELECT nom_commune, ROUND(AVG(prix_m2), 2) as prix_moyen, COUNT(*) as nb_ventes
+        FROM logements 
+        GROUP BY  nom_commune
+        HAVING COUNT(*) >= 30
+        ORDER BY prix_moyen DESC
+        LIMIT 10
+"""
+
+print(pd.read_sql(top10, conn))
+
+conn.close()
