@@ -24,6 +24,9 @@ through a REST API.
 ### Tech stack
 Python 3.12 · Pandas · NumPy · Git
 
+### Key results
+![Top 10 municipalities by median price per m2](figures/top10_communes.png)
+
 ### Data
 This project uses the official French property sales database
 **DVF (Demandes de Valeurs Foncières)**, published by the French tax administration
@@ -60,6 +63,9 @@ via une API REST.
 
 ### Stack technique
 Python 3.12 · Pandas · NumPy · Git
+
+### Résultats clés
+![Top 10 des communes par prix médian au m²](figures/top10_communes.png)
 
 ### Données
 Ce projet utilise la base officielle des ventes immobilières françaises

@@ -84,3 +84,4 @@ top10 = """
 print(pd.read_sql(top10, conn))
 
 conn.close()
+
