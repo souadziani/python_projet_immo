@@ -4,6 +4,8 @@ import matplotlib.pyplot as plt
 
 import pandas as pd 
 
+import seaborn as sns
+
 conn = sqlite3.connect("data/dvf.db")
 logements = pd.read_sql("SELECT * FROM logements", conn)
 conn.close()
@@ -49,4 +51,36 @@ prix_outliers = logements[logements["prix_m2"] > 20000]
 print(len(prix_outliers))
 
 print(prix_outliers [["nom_commune", "type_local", "surface_reelle_bati", "valeur_fonciere", "prix_m2"]].sort_values("prix_m2", ascending=False).head(15))
+
+# boxplot with seaborn
+
+plt.figure(figsize=(8, 5))
+
+sns.boxplot(data=logements, x="type_local", y="prix_m2")
+
+plt.title("Price per m2 by type local")
+plt.xlabel("Type local")
+plt.ylabel("Price per m2(€)")
+
+plt.show()
+
+
+top5 = logements["nom_commune"].value_counts().head(5).index
+print(top5)
+
+logements_top5 = logements[logements["nom_commune"].isin(top5)]
+print(f"Sales in the top 5 municipalities: {len(logements_top5)}")
+
+plt.figure(figsize=(10, 5))
+
+sns.boxplot(data=logements_top5, x="nom_commune", y="prix_m2")
+
+plt.title("Price per m2 in the 5 most active municipalities")
+plt.xlabel("Municipality")
+plt.ylabel("Price per m2 (€)")
+
+plt.tight_layout()
+plt.savefig("figures/boxplot_top5_communes.png")
+
+plt.show()
 
