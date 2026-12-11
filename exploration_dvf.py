@@ -52,6 +52,21 @@ print(communes_fiables.sort_values("median", ascending=False).head(10).round(2))
 
 print(logement_final.isna().sum().sort_values(ascending=False))
 
+nb_logements_par_vente = logements["id_mutation"].value_counts()
+
+# The sales with exactly one housing unit
+ventes_simples = nb_logements_par_vente[nb_logements_par_vente == 1].index
+
+# Keep only those sales
+logement_final = logement_final[logement_final["id_mutation"].isin(ventes_simples)]
+print(f"Rows after removing grouped sales: {len(logement_final)}")
+
+# Above 20,000 €/m2: a mix of data entry errors and real luxury properties
+# They cannot be checked one by one and represent only ~0.4% of the data
+# so they are removed. Limitation: the model will be less reliable for ultra-luxury
+logement_final = logement_final[logement_final["prix_m2"] <= 20000]
+print(len(logement_final))
+
 logement_model = logement_final[["valeur_fonciere", "surface_reelle_bati", "nombre_pieces_principales", "type_local", "nom_commune", "surface_terrain", "prix_m2"]]
 
 print(logement_model.shape)
